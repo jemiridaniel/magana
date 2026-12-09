@@ -1,0 +1,12 @@
+Magana
+Copyright 2026 the Magana team.
+
+The source code is licensed under the Apache License 2.0 (LICENSE).
+
+Exception: the recorded voice prompts (app/assets/voice/*.m4a) are NOT covered by the Apache
+License 2.0 or by any open licence. English prompts voiced by Dr. Oluba Amos, used with
+permission (consent dated 9 Nov 2026, on file). All rights reserved by the speaker; licensed to
+Magana for use in the app, website and demonstration videos. Not for reuse, and not for voice
+cloning or training. See docs/recording/CREDITS.md.
+
+Third-party data and models are credited in docs/DATA_SOURCES.md, each under its own licence.

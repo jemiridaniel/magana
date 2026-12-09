@@ -1,0 +1,7 @@
+The audio clips in this folder (*.m4a) are NOT covered by the repository's Apache License 2.0.
+
+English prompts voiced by Dr. Oluba Amos, used with permission (consent dated 9 Nov 2026, on file).
+All rights reserved by the speaker; licensed to Magana for use in the app, website and
+demonstration videos. Not for reuse, and not for voice cloning or training.
+
+phrases.json and clips.json are under the Apache License 2.0. Details: docs/recording/CREDITS.md.

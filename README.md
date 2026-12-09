@@ -115,3 +115,7 @@ Stretch: WhatsApp channel, Igbo explanations, Champion booking.
 - Under-18 accounts only with guardian consent; no health, money, WhatsApp or open chat.
 
 The full rules are in [CLAUDE.md](CLAUDE.md); how they are built is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Licence
+
+The code is under the [Apache License 2.0](LICENSE). **The recorded voice prompts (`app/assets/voice/*.m4a`) are not.** They are used with the speaker's permission, all rights reserved by the speaker, and may not be reused, or used for voice cloning or training ([NOTICE](NOTICE), [docs/recording/CREDITS.md](docs/recording/CREDITS.md)).

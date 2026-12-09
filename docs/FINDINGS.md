@@ -13,6 +13,28 @@ No real phone and no blind or low-vision tester has been used yet.
 
 ---
 
+## 2026-12-09 · Dr. Amos's English prompts in the app (version 0.1.0+15)
+
+> His consent is on file: he replied "I agree" to the consent note of 9 Nov 2026. Measured on this Mac with ffmpeg (EBU R128). Not yet heard on a real phone by a blind tester.
+
+- **45 English prompts** are now in the app (`app/assets/voice/`, `clips.json`).
+  - Every other phrase, and every Hausa, Yorùbá and Igbo phrase, is said by the phone's voice, as before.
+  - Numbers are never clips.
+- **Two left out:**
+  - doseTaken (health): no speech-to-text model hears "Taken" in either recording (9 and 19 Nov). The phone's voice says it until someone has listened and confirmed it is clear.
+  - stillReading: no longer said.
+- **True peak:** on 19 Nov, 28 of the 47 staged clips were above −1 dBTP (up to 0.0), because AAC encoding overshoots the −3 dBFS limiter. Only noteMedicine had been re-levelled.
+  - On 9 Dec the other 27 were re-made from the originals with the same trim, two-pass loudness and pause shortening, with the limiter lowered (−4.0 or −4.5 dBFS) until each measured at or below −1.0 dBTP.
+  - Every clip is now −1.0 dBTP or lower.
+  - Lengths are unchanged (within 0.1 s). Loudness moved by at most 0.4 LU (−15.6 to −19.0 LUFS).
+- **Fallback tests** (`voice_clips_test.dart`, tag `safety`):
+  - Every clip is a known phrase and its file is in the app.
+  - Every phrase in all four languages has a clip, or its words go to the phone's voice with none left out.
+  - With every clip missing, every English phrase is said by the phone word for word.
+  - doseTaken has no clip.
+  - Removing one clip file makes the tests fail (checked).
+- **Licence:** the clips are not open-licensed and not under the code's Apache License 2.0: all rights reserved by the speaker, licensed to Magana for the app, website and demonstration videos (NOTICE, `app/assets/voice/LICENSE.txt`, `docs/recording/CREDITS.md`). The originals stay outside the repository.
+
 ## 2026-12-09 · Hausa: the scan leaves a usable sign for only 8% (server) and 4% (phone) of hooked letters (Brydl's figure checked)
 
 > Same Hausa review pack, same 2 Nov 2026 readings (before any restore). Each hooked letter in the source (351: ƙ 195, ɗ 126, ɓ 23, ƴ 7, capitals included; 347 aligned on the server, 349 on the phone, the rest in words read at a different length) was aligned with the reading word by word, hooks and case folded, then letter by letter. A letter counts as a usable sign only where restoration can act on it. That means a capital K mid-sentence, by `letters._hooked_k`'s rule (not the line's first word, not after . ! ?), or đ/Đ for ɗ/Ɗ. Reproduce with `python3 -I scripts/hooked_signal_count.py <pages_2nov.json> <work dir>` (the pack stays outside the repo). Unreviewed: generated images, no Hausa reviewer yet.
