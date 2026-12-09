@@ -13,6 +13,19 @@ No real phone and no blind or low-vision tester has been used yet.
 
 ---
 
+## 2026-12-09 · Hausa: the scan leaves a usable sign for only 8% (server) and 4% (phone) of hooked letters (Brydl's figure checked)
+
+> Same Hausa review pack, same 2 Nov 2026 readings (before any restore). Each hooked letter in the source (351: ƙ 195, ɗ 126, ɓ 23, ƴ 7, capitals included; 347 aligned on the server, 349 on the phone, the rest in words read at a different length) was aligned with the reading word by word, hooks and case folded, then letter by letter. A letter counts as a usable sign only where restoration can act on it. That means a capital K mid-sentence, by `letters._hooked_k`'s rule (not the line's first word, not after . ! ?), or đ/Đ for ɗ/Ɗ. Reproduce with `python3 -I scripts/hooked_signal_count.py <pages_2nov.json> <work dir>` (the pack stays outside the repo). Unreviewed: generated images, no Hausa reviewer yet.
+
+| Reader | Usable sign | Of which | Brydl's count (`brydl_check.py`) |
+|---|---|---|---|
+| Server (Tesseract) | **29 of 351 (8.3%)** | 29 capital K, 0 đ | 35 of 350 (10.0%) |
+| Phone (ML Kit, offline) | **14 of 351 (4.0%)** | 4 capital K, 10 đ | 22 of 351 (6.3%) |
+
+- **Why Brydl's count is higher:** it counts every hooked letter read as a capital (ƙ→K 23 and Ƙ→K 12 on the server; Ƙ→K 12 on the phone). It includes a source capital Ƙ at the start of a sentence or line, where a capital K is normal and nothing can tell it from a plain K. Restoration can't use those.
+- **So restoration is a small step.** It can act on 8.3% of the hooked letters on the server and 4.0% on the phone. No reading kept a hooked letter (0 of 351; 9 Nov 2026 entry). The other 92–96% are read as the plain letter and can only be flagged. Marking catches 86.4% of hooked words on the server and 87.9% offline (13 Nov 2026, Brydl's `calibration.py`, per distinct word).
+- **How to describe it:** Magana *flags* words that have probably lost a hooked letter. It *restores* only where the scan leaves a visible sign (a mid-sentence capital K, or đ). README, docs/, the accessibility note and the website were searched on 9 Dec 2026. None of them says Magana restores or fixes hooked letters in general, so no wording changed.
+
 ## 2026-11-23 · Hausa restore: "X da X" restored as one unit; "habɓakar" counted in Wikipedia, so pairs stay unmerged (Brydl's review)
 
 > Two follow-ups to the entry below, from Brydl. Server (`letters.restore_hausa`) and phone (`page_letters.restoreHausa`), shared fixture.
