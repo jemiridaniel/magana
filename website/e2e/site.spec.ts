@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import nodePath from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import samples from "../data/samples.json";
@@ -50,6 +52,50 @@ for (const size of WIDTHS) {
     });
   }
 }
+
+// ---------- Hausa, Yorùbá and Igbo text (footer drafts, language menu)
+
+for (const path of PAGES) {
+  test(`${path}: ha/yo/ig text is NFC, marks sit on letters, and the font has every letter`, async ({ page }) => {
+    await ready(page, path);
+    await page.evaluate(() => document.fonts.ready);
+    const found = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>('[lang="ha"], [lang="yo"], [lang="ig"]')].map((el) => ({
+        lang: el.lang, text: el.textContent ?? "", font: getComputedStyle(el).fontFamily,
+      })));
+    expect(found.map((f) => f.lang).sort()).toEqual(expect.arrayContaining(["ha", "ig", "yo"]));
+    for (const f of found) {
+      expect(f.text, `${f.lang}: not NFC`).toBe(f.text.normalize("NFC"));
+      // A combining mark must follow a letter, never a space, punctuation or nothing.
+      expect(f.text, `${f.lang}: a mark with no letter under it`).not.toMatch(/(^|[\s\p{P}\p{S}])\p{M}/u);
+      expect(f.font, `${f.lang}: font`).toMatch(/^"?Magana Noto Sans"?,/);
+    }
+    // The Yorùbá ẹ́ (U+1EB9 U+0301): the accent stacks on the letter, so it is no wider than ẹ.
+    const widths = await page.evaluate(async () => {
+      await document.fonts.load('400 18px "Magana Noto Sans"', "ẹ́");
+      const host = document.querySelector<HTMLElement>('[lang="yo"]')!;
+      const w = (t: string) => {
+        const s = document.createElement("span");
+        s.textContent = t;
+        host.appendChild(s);
+        const width = s.getBoundingClientRect().width;
+        s.remove();
+        return width;
+      };
+      const loaded = [...document.fonts].some((ff) => ff.family.replace(/"/g, "") === "Magana Noto Sans" && ff.status === "loaded");
+      return { loaded, plain: w("ẹ"), marked: w("ẹ́") };
+    });
+    expect(widths.loaded).toBe(true);
+    expect(widths.marked).toBeCloseTo(widths.plain, 1);
+  });
+}
+
+test("the footer's ha/yo/ig source strings are NFC with ẹ́ as U+1EB9 U+0301", () => {
+  const src = readFileSync(nodePath.join(__dirname, "..", "components", "Chrome.tsx"), "utf8");
+  expect(src).toBe(src.normalize("NFC"));
+  expect(src).toContain("Ilé-iṣẹ́ ");
+  expect(src).not.toMatch(/(^|[\s\p{P}\p{S}])\p{M}/mu);
+});
 
 // ---------- phone sizes (design canvas, "Website · magana.ng home", phone board 402 wide)
 

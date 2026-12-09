@@ -13,6 +13,21 @@ No real phone and no blind or low-vision tester has been used yet.
 
 ---
 
+## 2026-12-09 · Website: the Yorùbá tone mark floated beside ẹ; Hausa, Yorùbá and Igbo text now in Noto Sans
+
+The footer's Yorùbá draft showed "Ilé-iṣẹ́" with the acute after the ẹ, not on it. The text was right: NFC, with ẹ (U+1EB9) then U+0301 and nothing between. The font was the cause. The site's self-hosted Atkinson Hyperlegible has no ẹ ọ ṣ ị ụ Ụ, no Hausa ɓ ɗ ƙ ƴ and no combining dot below (checked with fontTools), but it has U+0301. So the browser took ẹ from a fallback font and the acute from Atkinson, and the two weren't positioned together.
+
+- **Fix:** every element marked `lang="ha"`, `"yo"` or `"ig"` now uses Noto Sans (`website/app/globals.css`). It's a self-hosted subset of the app's own Noto Sans with its `mark`/`mkmk` features, about 44 KB per weight (`website/public/fonts/README.md`). In Chromium, "ẹ́" is now exactly as wide as "ẹ" (10.34 px): the accent sits on the letter.
+- **Test** (`website/e2e/site.spec.ts`), on every page:
+  - all ha/yo/ig text is NFC;
+  - no combining mark follows a space, punctuation, a symbol or the start of the text;
+  - the element uses the Noto font;
+  - "ẹ́" is no wider than "ẹ".
+  The source strings are checked too. With the font rule removed, the test fails.
+- **Copyright line:** now "© 2026 HeyPulse Technologies Limited (RC 9491581)."
+- **Still drafts:** the Hausa, Yorùbá and Igbo lines await review by a native speaker of each.
+- **Not checked:** the app uses Noto Sans only as a fallback for letters Atkinson lacks (`app/assets/fonts/README.md`), so it may show the same floating mark on Yorùbá text. It hasn't been checked on a phone yet.
+
 ## 2026-12-09 · Dr. Amos's English prompts in the app (version 0.1.0+15)
 
 > His consent is on file: he replied "I agree" to the consent note of 9 Nov 2026. Measured on this Mac with ffmpeg (EBU R128). Not yet heard on a real phone by a blind tester.

@@ -250,6 +250,11 @@ img { max-width: 100%; height: auto; }
 .footer-nav { display: flex; flex-wrap: wrap; gap: 4px 28px; align-items: center; font-size: 18px; }
 .footer-nav a { color: #fff; display: inline-flex; align-items: center; min-height: 48px; overflow-wrap: anywhere; }
 .footer-nav a:hover { color: var(--amber); }
+/* Hausa, Yorùbá and Igbo text: Atkinson Hyperlegible has no dot-below letters (ẹ ọ ṣ ị ụ) or
+   hooked letters (ɓ ɗ ƙ ƴ), so the browser took those from another font and an accent from
+   Atkinson, leaving it beside the letter ("ẹ́"). Noto Sans has them all and stacks the marks
+   (public/fonts/noto-sans-*.woff2: a subset of app/assets/fonts/NotoSans-*.ttf, OFL). */
+:lang(ha), :lang(yo), :lang(ig) { font-family: "Magana Noto Sans", "Noto Sans", system-ui, sans-serif; }
 .footer-maker { flex-basis: 100%; display: flex; flex-direction: column; gap: 6px; font-size: 18px; }
 .footer-maker p { margin: 0; }
 .footer-maker p + p { font-size: 16px; color: #d5d9de; }

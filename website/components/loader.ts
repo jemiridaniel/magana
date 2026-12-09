@@ -55,6 +55,8 @@ export const LOADER_HTML =
 export const LOADER_CSS = `
 @font-face{font-family:"Atkinson Hyperlegible";src:url(/fonts/atkinson-hyperlegible-regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Atkinson Hyperlegible";src:url(/fonts/atkinson-hyperlegible-bold.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Magana Noto Sans";src:url(/fonts/noto-sans-regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Magana Noto Sans";src:url(/fonts/noto-sans-bold.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
 #mg-loader{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:16px;background:#14171A;color:#FFFFFF;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;opacity:1;transition:opacity .4s ease;animation:mg-giveup 0s 30s forwards}
 #mg-loader.mg-out{opacity:0;pointer-events:none}
 #mg-loader[hidden]{display:none}
