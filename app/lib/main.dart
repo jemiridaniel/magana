@@ -159,7 +159,7 @@ class MaganaApp extends StatelessWidget {
           // One screen talks at a time: a change of screen stops the voice (route_speech.dart).
           navigatorObservers: [SpeechRouteObserver(speaker, touch)],
           debugShowCheckedModeBanner: false,
-          theme: maganaTheme(),
+          theme: maganaTheme(locale.languageCode),
           locale: locale,
           supportedLocales: AppLocalizations.supportedLocales,
           localizationsDelegates: const [

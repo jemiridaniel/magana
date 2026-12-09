@@ -13,6 +13,33 @@ No real phone and no blind or low-vision tester has been used yet.
 
 ---
 
+## 2026-12-09 · App: Hausa, Yorùbá and Igbo text in Noto Sans; Next.js upgrade nudge made builds exit 1 by turns
+
+**App fonts.** The app used Atkinson Hyperlegible with Noto Sans as a fallback, as the website did.
+- **Hausa, Yorùbá and Igbo text is now all Noto Sans** (`lib/theme.dart`, `fontFor`/`uiFont`/`inFont`). This covers the theme and buttons when the app is in those languages, and page lines in the Reader (by the page's language), the touch-to-hear caption, quiz questions and options, and Explain answers (by their language). A line in an English page with a letter only Noto has (a Yorùbá name) is all Noto too. English stays Atkinson.
+- **Measured in Flutter's text engine** with the real fonts, the old setup already drew "ẹ́" as one cluster from Noto ("ẹ́" as wide as "ẹ", 22.56 px at 40 px). Flutter falls back per letter-plus-marks, unlike the browser, so the app probably never showed the floating accent the website did. What the old setup did do was mix fonts inside a word: plain "e" from Atkinson (21.56 px), "ẹ" from Noto (22.56 px). Now a word is one font.
+- **Tests:** `test/fonts_test.dart`.
+  - The app in ha/yo/ig uses Noto for text, buttons and the theme; in English it uses Atkinson.
+  - A Yorùbá page in the English app gets Noto lines.
+  - "ẹ́ ọ̀ Ọ́" are no wider than their letters, with the real fonts loaded.
+  - With `fontFor` forced to Atkinson, 5 of 7 tests fail. The width test still passes, as the measurement above predicts.
+- **Seen:** the Reader was rendered to an image with the real fonts in a test, in the Yorùbá and in the English app. Marks stack on ẹ, ọ, ṣ and on the buttons ("Bẹ̀rẹ̀", "Ṣàlàyé"). Not checked on a device or simulator: the full app can't run in the iOS 26.4 simulator (ML Kit has no arm64 simulator build, and that runtime takes no x86_64 apps), and the emulators were too heavy for this Mac.
+- **Also seen:** in the English Reader at 390 px, the "Headings" button breaks as "Heading / s". This isn't from this change, but it needs fixing.
+
+**Next.js 16.4.3 (website and portal).**
+- **Advisories:** `npm audit` lists 7 Next.js advisories, all fixed in 16.5.1:
+  - GHSA-mfr8-8qww-v76h, GHSA-vc7v-qv4w-wrv8, GHSA-rhh4-g77r-r9qj and GHSA-vvgp-ww4w-46vf: `use cache` and Cache Components;
+  - GHSA-7qx7-33qx-rqx2: image optimisation;
+  - GHSA-f3mh-rxg3-f5g2: Edge runtime routes;
+  - GHSA-pc58-hwjq-p385: a self-hosted server forwarding fetched responses.
+- **Not exploitable here.** Every one needs a running Next.js server. magana.ng and the teacher portal are static exports (`output: "export"`, images unoptimised, no middleware or route handlers) served as files by Cloudflare Pages. Not upgraded. The other audit findings are development tools only: cross-spawn (critical, Windows only) and minimatch (moderate), under eslint.
+- **Why `next build` exited 1 at random:**
+  - Next 16 turns on an "agentic upgrade" nudge by default (`experimental.agentUpgrade: "security"`).
+  - When `@vercel/detect-agent` sees an AI coding agent (`CLAUDECODE`, `AI_AGENT`…), `next build` prints upgrade instructions after a successful build and exits 1.
+  - It also leaves a receipt in `.next/cache/next-agentic-upgrade-retries`, so the same command passes if run again within 5 minutes.
+  - So local builds run by an agent failed and passed by turns. CI sets none of those variables and never saw it.
+- **Fix:** `agentUpgrade: false` in both configs. With the receipts cleared, 5 website builds in a row exit 0, and the portal builds clean.
+
 ## 2026-12-09 · Website: the Yorùbá tone mark floated beside ẹ; Hausa, Yorùbá and Igbo text now in Noto Sans
 
 The footer's Yorùbá draft showed "Ilé-iṣẹ́" with the acute after the ẹ, not on it. The text was right: NFC, with ẹ (U+1EB9) then U+0301 and nothing between. The font was the cause. The site's self-hosted Atkinson Hyperlegible has no ẹ ọ ṣ ị ụ Ụ, no Hausa ɓ ɗ ƙ ƴ and no combining dot below (checked with fontTools), but it has U+0301. So the browser took ẹ from a fallback font and the acute from Atkinson, and the two weren't positioned together.

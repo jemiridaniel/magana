@@ -237,7 +237,7 @@ class _Header extends StatelessWidget {
           radius: 32,
           child: OutlinedButton(
             onPressed: () => showLanguagePicker(context),
-            style: outlinedTile(radius: 32).copyWith(
+            style: outlinedTile(context, radius: 32).copyWith(
               padding: const WidgetStatePropertyAll(
                 EdgeInsets.symmetric(horizontal: 14),
               ),
@@ -259,7 +259,7 @@ class _Header extends StatelessWidget {
           radius: 32,
           child: OutlinedButton(
             onPressed: onSettings,
-            style: outlinedTile(radius: 32).copyWith(
+            style: outlinedTile(context, radius: 32).copyWith(
               padding: WidgetStatePropertyAll(
                 tablet
                     ? const EdgeInsets.symmetric(horizontal: 22)
@@ -509,7 +509,7 @@ class _TileGrid extends StatelessWidget {
         radius: big ? 24 : 20,
         child: OutlinedButton(
           onPressed: t.onPressed,
-          style: outlinedTile(radius: big ? 24 : 20).copyWith(
+          style: outlinedTile(context, radius: big ? 24 : 20).copyWith(
             minimumSize: WidgetStatePropertyAll(
               Size.fromHeight(big ? 170 : 128),
             ),
@@ -673,7 +673,7 @@ class _SpeakButtonState extends State<_SpeakButton> {
           size: tablet ? 34 : 30,
         ),
         label: Text(label),
-        style: outlinedTile(radius: tablet ? 44 : 38, bg: MaganaColors.amber)
+        style: outlinedTile(context, radius: tablet ? 44 : 38, bg: MaganaColors.amber)
             .copyWith(
               minimumSize: WidgetStatePropertyAll(
                 Size.fromHeight(tablet ? 88 : 76),
@@ -682,9 +682,7 @@ class _SpeakButtonState extends State<_SpeakButton> {
                 BorderSide(color: MaganaColors.ink, width: 3),
               ),
               textStyle: WidgetStatePropertyAll(
-                TextStyle(
-                  fontFamily: fontFamily,
-                  fontFamilyFallback: fontFallback,
+                uiFont(context).copyWith(
                   fontSize: tablet ? 24 : 21,
                   fontWeight: FontWeight.w700,
                 ),

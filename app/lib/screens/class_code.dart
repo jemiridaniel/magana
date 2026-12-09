@@ -64,7 +64,7 @@ class CodeKeypadState extends State<CodeKeypad> {
         onTap: () => _press(key),
         child: OutlinedButton(
           onPressed: () => _press(key),
-          style: outlinedTile(radius: 16).copyWith(
+          style: outlinedTile(context, radius: 16).copyWith(
             minimumSize: const WidgetStatePropertyAll(Size.fromHeight(64)),
             padding: const WidgetStatePropertyAll(EdgeInsets.zero),
           ),

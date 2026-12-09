@@ -245,7 +245,7 @@ class _ExplainScreenState extends State<ExplainScreen> {
             onTap: _nextLanguage,
             child: OutlinedButton(
               onPressed: _nextLanguage,
-              style: outlinedTile(radius: 32).copyWith(
+              style: outlinedTile(context, radius: 32).copyWith(
                 minimumSize: const WidgetStatePropertyAll(Size(64, 64)),
                 padding: const WidgetStatePropertyAll(
                   EdgeInsets.symmetric(horizontal: 14),
@@ -291,7 +291,12 @@ class _ExplainScreenState extends State<ExplainScreen> {
                   const SizedBox(height: 10),
                   Text(
                     answer.spoken((code) => messageFor(l, code)),
-                    style: const TextStyle(fontSize: 19, height: 1.45),
+                    // In the language chosen here, which may not be the app's.
+                    style: inFont(
+                      const TextStyle(fontSize: 19, height: 1.45),
+                      _language,
+                      answer.spoken((code) => messageFor(l, code)),
+                    ),
                   ),
                   if (answer.followup case final f?) ...[
                     const SizedBox(height: 10),
@@ -363,9 +368,7 @@ class _ExplainScreenState extends State<ExplainScreen> {
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(38),
               ),
-              textStyle: const TextStyle(
-                fontFamily: fontFamily,
-                fontFamilyFallback: fontFallback,
+              textStyle: uiFont(context).copyWith(
                 fontSize: 21,
                 fontWeight: FontWeight.w700,
               ),

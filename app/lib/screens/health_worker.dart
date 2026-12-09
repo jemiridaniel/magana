@@ -394,7 +394,7 @@ class _QuickCheckScreenState extends State<QuickCheckScreen> {
               onPressed: _listen,
               icon: Icon(_listening ? Icons.stop : Icons.mic_none, size: 28),
               label: Text(_listening ? l.listeningCommand : l.sayYesOrNo),
-              style: outlinedTile(radius: 32, bg: MaganaColors.amber).copyWith(
+              style: outlinedTile(context, radius: 32, bg: MaganaColors.amber).copyWith(
                 minimumSize: const WidgetStatePropertyAll(Size.fromHeight(64)),
               ),
             ),

@@ -945,7 +945,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
             child: OutlinedButton(
               onPressed: () => setState(() => _contrast = !_contrast),
               style:
-                  outlinedTile(bg: _contrast ? MaganaColors.ink : Colors.white)
+                  outlinedTile(context, bg: _contrast ? MaganaColors.ink : Colors.white)
                       .copyWith(
                         foregroundColor: WidgetStatePropertyAll(
                           _contrast ? Colors.white : MaganaColors.ink,
@@ -983,7 +983,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
               onTap: () => Navigator.of(context).maybePop(),
               child: OutlinedButton(
                 onPressed: () => Navigator.of(context).maybePop(),
-                style: outlinedTile(radius: 32).copyWith(
+                style: outlinedTile(context, radius: 32).copyWith(
                   padding: const WidgetStatePropertyAll(EdgeInsets.zero),
                 ),
                 child: const Icon(Icons.chevron_left, size: 32),
@@ -1032,7 +1032,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
               onTap: _jump,
               child: OutlinedButton(
                 onPressed: _jump,
-                style: outlinedTile(radius: 32).copyWith(
+                style: outlinedTile(context, radius: 32).copyWith(
                   padding: const WidgetStatePropertyAll(EdgeInsets.zero),
                 ),
                 child: const Icon(Icons.list, size: 30),
@@ -1047,7 +1047,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
               onTap: _command,
               child: OutlinedButton(
                 onPressed: _command,
-                style: outlinedTile(radius: 32, bg: MaganaColors.amber)
+                style: outlinedTile(context, radius: 32, bg: MaganaColors.amber)
                     .copyWith(
                       padding: const WidgetStatePropertyAll(EdgeInsets.zero),
                     ),
@@ -1151,6 +1151,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
           ],
           _ItemCard(
             item: item,
+            lang: _textLang,
             position: _position(item),
             status: _playing ? l.nowReading : null,
           ),
@@ -1341,15 +1342,13 @@ class _ReaderScreenState extends State<ReaderScreen> {
           onPressed: _togglePause,
           icon: Icon(_playing ? Icons.pause : Icons.play_arrow, size: 30),
           label: Text(_playing ? l.pause : l.play),
-          style: outlinedTile(radius: 36, bg: MaganaColors.amber).copyWith(
+          style: outlinedTile(context, radius: 36, bg: MaganaColors.amber).copyWith(
             minimumSize: const WidgetStatePropertyAll(Size.fromHeight(72)),
             side: const WidgetStatePropertyAll(
               BorderSide(color: MaganaColors.ink, width: 3),
             ),
-            textStyle: const WidgetStatePropertyAll(
-              TextStyle(
-                fontFamily: fontFamily,
-                fontFamilyFallback: fontFallback,
+            textStyle: WidgetStatePropertyAll(
+              uiFont(context).copyWith(
                 fontSize: 21,
                 fontWeight: FontWeight.w700,
               ),
@@ -1432,8 +1431,16 @@ class _ReaderScreenState extends State<ReaderScreen> {
 }
 
 class _ItemCard extends StatelessWidget {
-  const _ItemCard({required this.item, required this.position, this.status});
+  const _ItemCard({
+    required this.item,
+    required this.lang,
+    required this.position,
+    this.status,
+  });
   final ReadItem item;
+
+  /// The page's language: its words are drawn in [fontFor] it (theme.dart).
+  final String lang;
   final String position;
   final String? status;
 
@@ -1473,9 +1480,13 @@ class _ItemCard extends StatelessWidget {
                       if (c.header.isNotEmpty)
                         Text(
                           c.header,
-                          style: const TextStyle(
-                            fontSize: 15,
-                            color: MaganaColors.muted,
+                          style: inFont(
+                            const TextStyle(
+                              fontSize: 15,
+                              color: MaganaColors.muted,
+                            ),
+                            lang,
+                            c.header,
                           ),
                         ),
                       Text.rich(
@@ -1489,9 +1500,13 @@ class _ItemCard extends StatelessWidget {
                                 ],
                               )
                             : TextSpan(text: c.value),
-                        style: const TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.w700,
+                        style: inFont(
+                          const TextStyle(
+                            fontSize: 24,
+                            fontWeight: FontWeight.w700,
+                          ),
+                          lang,
+                          c.value,
                         ),
                       ),
                     ],
@@ -1525,10 +1540,14 @@ class _ItemCard extends StatelessWidget {
                       ],
                   ],
                 ),
-                style: const TextStyle(
-                  fontSize: 26,
-                  height: 1.35,
-                  fontWeight: FontWeight.w700,
+                style: inFont(
+                  const TextStyle(
+                    fontSize: 26,
+                    height: 1.35,
+                    fontWeight: FontWeight.w700,
+                  ),
+                  lang,
+                  item.words.join(' '),
                 ),
               ),
           ],
@@ -1623,18 +1642,16 @@ class _ControlButton extends StatelessWidget {
       child: OutlinedButton(
         onPressed: onPressed,
         style: tablet
-            ? outlinedTile().copyWith(
+            ? outlinedTile(context).copyWith(
                 minimumSize: const WidgetStatePropertyAll(Size(72, 72)),
-                textStyle: const WidgetStatePropertyAll(
-                  TextStyle(
-                    fontFamily: fontFamily,
-                    fontFamilyFallback: fontFallback,
+                textStyle: WidgetStatePropertyAll(
+                  uiFont(context).copyWith(
                     fontSize: 20,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
               )
-            : outlinedTile(),
+            : outlinedTile(context),
         child: Text(label, textAlign: TextAlign.center),
       ),
     );

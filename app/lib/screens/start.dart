@@ -72,9 +72,7 @@ class _StartMaganaState extends State<StartMagana> {
                   Text(
                     label,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontFamily: fontFamily,
-                      fontFamilyFallback: fontFallback,
+                    style: uiFont(context).copyWith(
                       fontSize: 40,
                       fontWeight: FontWeight.w700,
                     ),

@@ -14,11 +14,13 @@ const nextConfig: NextConfig = exported
       images: { unoptimized: true },
       env: { NEXT_PUBLIC_BASE_PATH: basePath },
       reactCompiler: true,
+      experimental: { agentUpgrade: false }, // website/next.config.ts says why
     }
   : {
       // The same app as the static export (no server components to cache: every page is a
       // client page that calls the API).
       reactCompiler: true,
+      experimental: { agentUpgrade: false }, // website/next.config.ts says why
     };
 
 export default nextConfig;

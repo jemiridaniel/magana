@@ -378,10 +378,12 @@ class _Caption extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 19,
-                height: 1.35,
+              // What was touched: Magana's words or a page line, so the app language or
+              // the letters themselves choose the font.
+              style: inFont(
+                const TextStyle(color: Colors.white, fontSize: 19, height: 1.35),
+                Localizations.localeOf(context).languageCode,
+                text,
               ),
             ),
           ),

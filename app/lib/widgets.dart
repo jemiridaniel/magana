@@ -198,7 +198,7 @@ class _ScreenHeaderState extends State<ScreenHeader> {
                 radius: 32,
                 child: OutlinedButton(
                   onPressed: back,
-                  style: outlinedTile(radius: 32).copyWith(
+                  style: outlinedTile(context, radius: 32).copyWith(
                     padding: const WidgetStatePropertyAll(EdgeInsets.zero),
                   ),
                   child: const Icon(Icons.chevron_left, size: 32),
@@ -275,7 +275,7 @@ class ChoiceCard extends StatelessWidget {
       child: OutlinedButton(
         onPressed: onTap,
         style:
-            outlinedTile(
+            outlinedTile(context, 
               radius: 20,
               bg: selected ? const Color(0xFFE3F1EA) : Colors.white,
               border: selected ? MaganaColors.green : MaganaColors.ink,
@@ -350,9 +350,7 @@ class PrimaryButton extends StatelessWidget {
         foregroundColor: Colors.white,
         minimumSize: const Size.fromHeight(72),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(36)),
-        textStyle: const TextStyle(
-          fontFamily: fontFamily,
-          fontFamilyFallback: fontFallback,
+        textStyle: uiFont(context).copyWith(
           fontSize: 21,
           fontWeight: FontWeight.w700,
         ),
@@ -381,7 +379,7 @@ class SecondaryButton extends StatelessWidget {
     onTap: onTap,
     child: OutlinedButton(
       onPressed: onTap,
-      style: outlinedTile(radius: 30).copyWith(
+      style: outlinedTile(context, radius: 30).copyWith(
         minimumSize: const WidgetStatePropertyAll(Size.fromHeight(64)),
       ),
       child: Text(label, textAlign: TextAlign.center),
@@ -636,7 +634,7 @@ class _SayNameButtonState extends State<SayNameButton> {
         onPressed: _tap,
         icon: Icon(_listening ? Icons.stop : Icons.mic_none, size: 28),
         label: Text(label),
-        style: outlinedTile(radius: 36, bg: MaganaColors.amber).copyWith(
+        style: outlinedTile(context, radius: 36, bg: MaganaColors.amber).copyWith(
           minimumSize: WidgetStatePropertyAll(
             Size.fromHeight(isTablet(context) ? 80 : 64),
           ),

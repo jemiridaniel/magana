@@ -707,7 +707,7 @@ class _CaptureScreenState extends State<CaptureScreen>
     final VoidCallback? openGallery = _busy
         ? null
         : () => _pick(ImageSource.gallery);
-    final onDark = outlinedTile(
+    final onDark = outlinedTile(context, 
       radius: 32,
       bg: Colors.transparent,
       fg: Colors.white,

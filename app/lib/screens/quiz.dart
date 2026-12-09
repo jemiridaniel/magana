@@ -377,10 +377,14 @@ class _QuizScreenState extends State<QuizScreen> {
             liveRegion: true,
             child: Text(
               q.questionIn(_language),
-              style: const TextStyle(
-                fontSize: 25,
-                height: 1.3,
-                fontWeight: FontWeight.w700,
+              style: inFont(
+                const TextStyle(
+                  fontSize: 25,
+                  height: 1.3,
+                  fontWeight: FontWeight.w700,
+                ),
+                _language,
+                q.questionIn(_language),
               ),
             ),
           ),
@@ -521,7 +525,7 @@ class _OptionTile extends StatelessWidget {
       onTap: onTap,
       child: OutlinedButton(
         onPressed: onTap,
-        style: outlinedTile(radius: 16, bg: bg, border: border).copyWith(
+        style: outlinedTile(context, radius: 16, bg: bg, border: border).copyWith(
           alignment: Alignment.centerLeft,
           minimumSize: const WidgetStatePropertyAll(Size.fromHeight(64)),
           padding: const WidgetStatePropertyAll(
@@ -546,9 +550,10 @@ class _OptionTile extends StatelessWidget {
             Expanded(
               child: Text(
                 text,
-                style: const TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w400,
+                style: inFont(
+                  const TextStyle(fontSize: 20, fontWeight: FontWeight.w400),
+                  Localizations.localeOf(context).languageCode,
+                  text,
                 ),
               ),
             ),
@@ -594,9 +599,7 @@ class _MicButton extends StatelessWidget {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(38),
           ),
-          textStyle: const TextStyle(
-            fontFamily: fontFamily,
-            fontFamilyFallback: fontFallback,
+          textStyle: uiFont(context).copyWith(
             fontSize: 20,
             fontWeight: FontWeight.w700,
           ),
