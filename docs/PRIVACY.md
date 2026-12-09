@@ -15,7 +15,7 @@ Last updated: 28 October 2026 · Contact: **support@magana.ng**
 
 ## Who we are
 
-Magana is a reading companion for blind and low-vision people in Nigeria, built and run by the Magana team. For this notice, "we" means the Magana team. We decide how Magana handles personal data, so under the NDPA we are the **data controller**.
+Magana is a reading companion for blind and low-vision people in Nigeria. It is built and run by **HeyPulse Technologies Limited**, a company registered in Nigeria (RC number 9491581), Lagos, Nigeria ([heypulse.io](https://heypulse.io)). HeyPulse Technologies Limited operates Magana. For this notice, "we" means HeyPulse Technologies Limited and its Magana team. We decide how Magana handles personal data, so under the NDPA we are the **data controller**.
 
 When a school uses the teacher portal, the school decides what it records about its learners, and we hold it for the school. **[check]** The school is then the controller for its learner records and Magana is its processor; a short agreement with each school should say so.
 
@@ -195,4 +195,4 @@ When Magana changes what it does with personal data, we update this notice and t
 
 ## Contact
 
-**support@magana.ng** · Magana team, Nigeria
+**support@magana.ng** · HeyPulse Technologies Limited (operator of Magana), Lagos, Nigeria

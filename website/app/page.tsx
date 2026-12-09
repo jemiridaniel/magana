@@ -2,7 +2,7 @@ import Link from "next/link";
 import BrailleName from "@/components/BrailleName";
 import HeroDemo from "@/components/HeroDemo";
 import Samples from "@/components/Samples";
-import { APP_URL, PORTAL_URL, SUPPORT_EMAIL } from "@/lib/site";
+import { APP_URL, COMPANY, COMPANY_RC, COMPANY_URL, PORTAL_URL, SUPPORT_EMAIL } from "@/lib/site";
 
 // The home page, as on the design canvas ("Website · magana.ng home", desktop and phone), plus
 // "Hear a sample" and "Your name in Braille".
@@ -175,6 +175,9 @@ export default function Home() {
             </li>
           ))}
         </ul>
+        <p className="credit">
+          Magana is a product of <a href={COMPANY_URL}>{COMPANY}</a>, a company registered in Nigeria (RC number {COMPANY_RC}).
+        </p>
         <p className="credit">
           Magana is being designed and tested with blind and low-vision Nigerians. It is our entry in the Nigeria AI Collective and
           Data Science Nigeria “AI for Visual Impairment” hackathon. Nigerian-language explanations use N-ATLaS. N-ATLaS is an

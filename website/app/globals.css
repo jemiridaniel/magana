@@ -250,6 +250,11 @@ img { max-width: 100%; height: auto; }
 .footer-nav { display: flex; flex-wrap: wrap; gap: 4px 28px; align-items: center; font-size: 18px; }
 .footer-nav a { color: #fff; display: inline-flex; align-items: center; min-height: 48px; overflow-wrap: anywhere; }
 .footer-nav a:hover { color: var(--amber); }
+.footer-maker { flex-basis: 100%; display: flex; flex-direction: column; gap: 6px; font-size: 18px; }
+.footer-maker p { margin: 0; }
+.footer-maker p + p { font-size: 16px; color: #d5d9de; }
+.footer-maker a { color: #fff; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.footer-maker a:hover { color: var(--amber); }
 .footer-small { flex-basis: 100%; font-size: 15px; color: #d5d9de; }
 .site-footer :focus-visible { outline-color: #fff; }
 

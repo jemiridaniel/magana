@@ -8,3 +8,7 @@ export const APK_URL = "/download/android";
 /** Older 32-bit phones (public/_redirects). */
 export const APK_32_URL = "/download/android-32bit";
 export const REPO_URL = "https://github.com/jemiridaniel/magana";
+/** The company that builds and runs Magana. */
+export const COMPANY = "HeyPulse Technologies Limited";
+export const COMPANY_URL = "https://heypulse.io";
+export const COMPANY_RC = "9491581";
