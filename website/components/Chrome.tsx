@@ -2,18 +2,7 @@
 import Link from "next/link";
 import LangMenu from "@/components/LangMenu";
 import Lockup, { Mark } from "@/components/Lockup";
-import { COMPANY, COMPANY_RC, COMPANY_URL, PORTAL_URL, SUPPORT_EMAIL } from "@/lib/site";
-
-// Who builds Magana, in the site's four languages. The website is in English for now, so all four
-// are shown, each marked with its language so screen readers switch voice (and the font changes:
-// globals.css, :lang). Hausa, Yorùbá and Igbo are DRAFTS, pending review by a native speaker of
-// each. Kept in NFC; e2e/site.spec.ts checks the rendered text.
-const MAKER: { lang: string; before: string; after: string }[] = [
-  { lang: "en", before: "Magana is built by ", after: ", Lagos, Nigeria." },
-  { lang: "ha", before: "Kamfanin ", after: " na Legas, Najeriya ne ya gina Magana." },
-  { lang: "yo", before: "Ilé-iṣẹ́ ", after: " ní Èkó, Nàìjíríà ló ṣe Magana." },
-  { lang: "ig", before: "Ụlọ ọrụ ", after: " dị na Lagos, Naịjirịa, wuru Magana." },
-];
+import { PORTAL_URL, SUPPORT_EMAIL } from "@/lib/site";
 
 function AccessBar() {
   return (
@@ -77,15 +66,8 @@ export function Footer() {
         <a href={PORTAL_URL}>Teacher portal</a>
         <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
       </nav>
-      <div className="footer-maker">
-        {MAKER.map((m) => (
-          <p key={m.lang} lang={m.lang}>
-            {m.before}<a href={COMPANY_URL}>{COMPANY}</a>{m.after}
-          </p>
-        ))}
-      </div>
       <p className="footer-small">
-        © 2026 {COMPANY} (RC {COMPANY_RC}). Magana does not give medical or financial advice. In an emergency, call 112.
+        © 2026 Magana. Magana does not give medical or financial advice. In an emergency, call 112.
         This website sets no cookies and uses no analytics or trackers.
       </p>
     </footer>

@@ -53,7 +53,7 @@ for (const size of WIDTHS) {
   }
 }
 
-// ---------- Hausa, Yorùbá and Igbo text (footer drafts, language menu)
+// ---------- Hausa, Yorùbá and Igbo text (language menu; any future ha/yo/ig text)
 
 for (const path of PAGES) {
   test(`${path}: ha/yo/ig text is NFC, marks sit on letters, and the font has every letter`, async ({ page }) => {
@@ -73,7 +73,10 @@ for (const path of PAGES) {
     // The Yorùbá ẹ́ (U+1EB9 U+0301): the accent stacks on the letter, so it is no wider than ẹ.
     const widths = await page.evaluate(async () => {
       await document.fonts.load('400 18px "Magana Noto Sans"', "ẹ́");
-      const host = document.querySelector<HTMLElement>('[lang="yo"]')!;
+      // A visible Yorùbá element of our own (the menu's is hidden while closed, so it measures 0).
+      const host = document.createElement("p");
+      host.lang = "yo";
+      document.body.appendChild(host);
       const w = (t: string) => {
         const s = document.createElement("span");
         s.textContent = t;
@@ -83,18 +86,23 @@ for (const path of PAGES) {
         return width;
       };
       const loaded = [...document.fonts].some((ff) => ff.family.replace(/"/g, "") === "Magana Noto Sans" && ff.status === "loaded");
-      return { loaded, plain: w("ẹ"), marked: w("ẹ́") };
+      const out = { loaded, plain: w("ẹ"), marked: w("ẹ́") };
+      host.remove();
+      return out;
     });
     expect(widths.loaded).toBe(true);
+    expect(widths.plain).toBeGreaterThan(0);
     expect(widths.marked).toBeCloseTo(widths.plain, 1);
   });
 }
 
-test("the footer's ha/yo/ig source strings are NFC with ẹ́ as U+1EB9 U+0301", () => {
-  const src = readFileSync(nodePath.join(__dirname, "..", "components", "Chrome.tsx"), "utf8");
-  expect(src).toBe(src.normalize("NFC"));
-  expect(src).toContain("Ilé-iṣẹ́ ");
-  expect(src).not.toMatch(/(^|[\s\p{P}\p{S}])\p{M}/mu);
+test("the site's ha/yo/ig source strings are NFC, every mark on a letter", () => {
+  for (const file of ["Chrome.tsx", "LangMenu.tsx"]) {
+    const src = readFileSync(nodePath.join(__dirname, "..", "components", file), "utf8");
+    expect(src, file).toBe(src.normalize("NFC"));
+    expect(src, file).not.toMatch(/(^|[\s\p{P}\p{S}])\p{M}/mu);
+  }
+  expect(readFileSync(nodePath.join(__dirname, "..", "components", "LangMenu.tsx"), "utf8")).toContain("Yorùbá");
 });
 
 // ---------- phone sizes (design canvas, "Website · magana.ng home", phone board 402 wide)

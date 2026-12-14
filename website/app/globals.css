@@ -255,11 +255,6 @@ img { max-width: 100%; height: auto; }
    Atkinson, leaving it beside the letter ("ẹ́"). Noto Sans has them all and stacks the marks
    (public/fonts/noto-sans-*.woff2: a subset of app/assets/fonts/NotoSans-*.ttf, OFL). */
 :lang(ha), :lang(yo), :lang(ig) { font-family: "Magana Noto Sans", "Noto Sans", system-ui, sans-serif; }
-.footer-maker { flex-basis: 100%; display: flex; flex-direction: column; gap: 6px; font-size: 18px; }
-.footer-maker p { margin: 0; }
-.footer-maker p + p { font-size: 16px; color: #d5d9de; }
-.footer-maker a { color: #fff; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
-.footer-maker a:hover { color: var(--amber); }
 .footer-small { flex-basis: 100%; font-size: 15px; color: #d5d9de; }
 .site-footer :focus-visible { outline-color: #fff; }
 
