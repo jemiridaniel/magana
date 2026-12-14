@@ -13,6 +13,46 @@ No real phone and no blind or low-vision tester has been used yet.
 
 ---
 
+## 2026-12-14 · Hausa marking: server precision 88.1% on the resolved words, 4 words left out as unresolved (Brydl's recount)
+
+> Brydl's correction of 14 Dec 2026 to the 13 Nov count. Same Hausa review pack, same 2 Nov 2026 server readings, and Brydl's `calibration.py` counting: distinct words per page, case and hooks folded, summed over the 20 pages. Only the server's marks are recounted. Unreviewed: generated images, no Hausa reviewer yet.
+
+- **Which words changed.** Brydl's 13 Nov count classed 18 server marks as "ordinary word, no hook anywhere". Brydl has now resolved most of them:
+  - **Correct marks, 6 words:** dan-adam, dauka, kabilar, karbuwa, kungiyoyi, kwayoyin.
+  - **False marks, 2 words:** nakasasshen, bukata.
+  - **Unresolved, 4 words: kafa, karewa, kuruciya, kasan.** These are **left out of both the numerator and the denominator**. kafa is marked on 6 pages, so 9 marks leave the count.
+  - Everything else stays as Brydl first counted it. That includes the 16 marks where the source itself drops the hook, the 5 misreads and "1)ga".
+- **Precision, per page and in total:**
+
+  | Page | Before: correct / marked | Before | After: correct / marked | After | What changed |
+  |---|---|---|---|---|---|
+  | 01 | 9 / 16 | 56.2% | 10 / 15 | 66.7% | kungiyoyi correct; kafa out; nakasasshen false |
+  | 02 | 18 / 23 | 78.3% | 19 / 21 | 90.5% | karbuwa correct; kafa, karewa out |
+  | 03 | 8 / 8 | 100% | 8 / 8 | 100% | — |
+  | 04 | 12 / 13 | 92.3% | 12 / 13 | 92.3% | — |
+  | 05 | 3 / 8 | 37.5% | 3 / 7 | 42.9% | kafa out |
+  | 06 | 10 / 11 | 90.9% | 10 / 11 | 90.9% | — |
+  | 07 | 14 / 15 | 93.3% | 14 / 14 | 100% | kasan out |
+  | 08 | 9 / 10 | 90.0% | 9 / 10 | 90.0% | — |
+  | 09 | 7 / 8 | 87.5% | 7 / 7 | 100% | kuruciya out |
+  | 10 | 9 / 10 | 90.0% | 10 / 10 | 100% | kabilar correct |
+  | 11 | 14 / 17 | 82.4% | 16 / 17 | 94.1% | dauka, kwayoyin correct |
+  | 12 | 14 / 18 | 77.8% | 15 / 17 | 88.2% | dan-adam correct; kafa out |
+  | 13 | 12 / 13 | 92.3% | 12 / 12 | 100% | kasan out |
+  | 14 | 10 / 15 | 66.7% | 10 / 14 | 71.4% | kafa out |
+  | 15 | 3 / 3 | 100% | 3 / 3 | 100% | — |
+  | 16 | 2 / 3 | 66.7% | 2 / 3 | 66.7% | bukata false |
+  | 17 | 5 / 6 | 83.3% | 5 / 6 | 83.3% | — |
+  | 18 | 3 / 3 | 100% | 3 / 3 | 100% | — |
+  | 19 | 3 / 4 | 75.0% | 3 / 4 | 75.0% | — |
+  | 20 | 6 / 6 | 100% | 6 / 6 | 100% | — |
+  | **Total** | **171 / 210** | **81.4%** | **177 / 201** | **88.1%** | +6 correct, −9 unresolved marks |
+
+- **What this replaces.** It replaces the 13 Nov 2026 figure of 81.4%. The 89.0% figure there is a different basis: it counts every mark where the source drops the hook as right, and isn't recounted here.
+- **Recall is not recounted.** Recall (86.4%) is per hooked word in the source, and this correction is about marks.
+- **Pages 01–14** are Hausa Wikipedia extracts (CC BY-SA 4.0). **Pages 15–20** are team-made (CC BY 4.0).
+- The recount script and pack stay outside the repo (`~/magana-review-brydl/`).
+
 ## 2026-12-09 · App: Hausa, Yorùbá and Igbo text in Noto Sans; Next.js upgrade nudge made builds exit 1 by turns
 
 **App fonts.** The app used Atkinson Hyperlegible with Noto Sans as a fallback, as the website did.
